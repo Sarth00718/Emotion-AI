@@ -19,16 +19,17 @@ section[data-testid="stSidebar"] {
   border-right: 1px solid rgba(148,163,184,.12);
 }
 div[data-testid="stVerticalBlockBorderWrapper"] {
-  border-radius: 16px;
-  border-color: rgba(148,163,184,.14) !important;
-  background: rgba(13,19,38,.55);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 8px 30px rgba(0,0,0,.22);
+  border-radius: 18px;
+  border-color: rgba(148,163,184,.16) !important;
+  background: linear-gradient(160deg, rgba(18,26,52,.72), rgba(10,15,30,.78));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 18px 42px rgba(0,0,0,.38);
 }
 [data-testid="stMetric"] {
-  background: rgba(15,23,42,.55);
-  border: 1px solid rgba(148,163,184,.12);
-  border-radius: 12px;
-  padding: 10px 14px;
+  background: linear-gradient(160deg, rgba(20,30,58,.75), rgba(12,18,36,.85));
+  border: 1px solid rgba(148,163,184,.15);
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 8px 20px rgba(0,0,0,.25);
 }
 [data-testid="stFileUploaderDropzone"] {
   border-radius: 14px;
@@ -50,21 +51,22 @@ button[kind="primary"], button[kind="primaryFormSubmit"] {
   border: 0 !important; color: #05070F !important;
   box-shadow: 0 4px 18px rgba(0,212,255,.22);
 }
-.ea-grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); margin:8px 0 18px; }
+.ea-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); margin:8px 0 18px; perspective:1000px; }
 .ea-card {
-  background: rgba(16,22,41,.72);
-  border: 1px solid rgba(148,163,184,.14);
-  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(20,28,54,.82), rgba(11,16,32,.88));
+  border: 1px solid rgba(148,163,184,.16);
+  border-radius: 18px;
   padding: 18px 20px;
-  backdrop-filter: blur(12px);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 8px 24px rgba(0,0,0,.2);
-  transition: transform .18s, border-color .18s, box-shadow .18s;
+  backdrop-filter: blur(14px);
+  transform-style: preserve-3d;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 14px 32px rgba(0,0,0,.35);
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), border-color .22s, box-shadow .22s;
   min-width: 0;
 }
 .ea-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(0,212,255,.45);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 32px rgba(0,212,255,.12);
+  transform: translateY(-4px) rotateX(2deg) rotateY(-1deg);
+  border-color: rgba(0,212,255,.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 22px 48px rgba(0,0,0,.48), 0 0 24px rgba(0,212,255,.14);
 }
 .ea-card h4 { margin:0 0 6px; font-size:1rem; padding:0; }
 .ea-kpis { grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); }
@@ -88,7 +90,24 @@ button[kind="primary"], button[kind="primaryFormSubmit"] {
 @keyframes ea-scan { from { transform:translateY(0) } to { transform:translateY(190px) } }
 @keyframes ea-float { from { transform:translateY(-4px) } to { transform:translateY(6px) } }
 @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
-@media (max-width:640px) { .block-container { padding-left:1rem; padding-right:1rem; } }
+[data-testid="stCameraInput"] video, [data-testid="stCameraInput"] img {
+  width: 100% !important;
+  max-height: 55vh;
+  object-fit: cover;
+  border-radius: 14px;
+}
+@media (max-width:640px) {
+  .block-container { padding-top: 1.25rem; padding-left: 1rem; padding-right: 1rem; }
+  .ea-nav { gap: 6px 12px; justify-content: flex-start; }
+  .ea-nav a { font-size: .84rem; }
+  .ea-logo { width: 100%; margin-bottom: 4px; }
+  .ea-hero { margin: 16px 0 12px; font-size: 1.95rem; }
+  .ea-h2 { margin: 34px 0 4px; font-size: 1.4rem; }
+  .ea-card { padding: 14px 16px; }
+  [data-testid="stCameraInput"] video, [data-testid="stCameraInput"] img {
+    max-height: 45vh;
+  }
+}
 </style>
 """
 
